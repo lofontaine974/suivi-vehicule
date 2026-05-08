@@ -1,0 +1,1237 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#136f63">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Suivi Véhicule">
+  <meta name="format-detection" content="telephone=no">
+  <title>Mon Suivi Véhicule</title>
+  <style>
+:root {
+  --bg: #f6faf8;
+  --panel: #ffffff;
+  --panel-strong: #e9f5ef;
+  --text: #15201d;
+  --muted: #66736f;
+  --line: #dae5df;
+  --primary: #136f63;
+  --primary-strong: #0f574e;
+  --secondary: #f1c453;
+  --danger: #b73535;
+  --shadow: 0 12px 32px rgba(15, 87, 78, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  overscroll-behavior-y: none;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  letter-spacing: 0;
+  overscroll-behavior-y: none;
+}
+
+body.dark {
+  --bg: #101513;
+  --panel: #18201d;
+  --panel-strong: #20322d;
+  --text: #eef7f3;
+  --muted: #aebbb6;
+  --line: #31413b;
+  --primary: #49b8a7;
+  --primary-strong: #7fd7ca;
+  --secondary: #e5b94a;
+  --danger: #ff7a7a;
+  --shadow: 0 12px 34px rgba(0, 0, 0, 0.3);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app-shell {
+  width: min(100%, 720px);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: calc(18px + env(safe-area-inset-top)) 14px 96px;
+}
+
+.topbar,
+.section-heading,
+.list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.topbar {
+  margin-bottom: 20px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.45rem;
+}
+
+h2 {
+  font-size: 1.55rem;
+}
+
+h3 {
+  font-size: 1.05rem;
+}
+
+.eyebrow {
+  margin-bottom: 4px;
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+.hero-total,
+.form-card,
+.notice,
+.settings-card,
+.report-card,
+.item,
+.mini-stats article,
+.stats-grid article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.hero-total {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0;
+  padding: 22px;
+  background: var(--panel-strong);
+}
+
+.hero-total span,
+.stats-grid span,
+.mini-stats span,
+.notice span,
+.report-grid span {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.hero-total strong {
+  font-size: clamp(2rem, 10vw, 3.3rem);
+  color: var(--primary-strong);
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.stats-grid,
+.mini-stats,
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stats-grid article,
+.mini-stats article {
+  display: grid;
+  gap: 8px;
+  min-height: 92px;
+  padding: 16px;
+}
+
+.stats-grid strong,
+.mini-stats strong {
+  font-size: 1.35rem;
+}
+
+.notice {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 16px;
+}
+
+.primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.secondary {
+  background: var(--secondary);
+  color: #241b00;
+}
+
+.ghost,
+.icon-button {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
+.icon-button {
+  width: 48px;
+  padding: 0;
+  font-size: 1.25rem;
+}
+
+.danger {
+  background: transparent;
+  border: 1px solid rgba(183, 53, 53, 0.4);
+  color: var(--danger);
+}
+
+.full {
+  width: 100%;
+}
+
+.form-card,
+.settings-card,
+.report-card {
+  display: grid;
+  gap: 14px;
+  margin: 18px 0;
+  padding: 16px;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.row.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.checkline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+}
+
+.checkline input {
+  width: 24px;
+  min-height: 24px;
+}
+
+.item-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.item {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+}
+
+.item-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.item-title strong {
+  overflow-wrap: anywhere;
+}
+
+.item-meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.item-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.item-actions button {
+  min-height: 40px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--panel-strong);
+  color: var(--primary-strong);
+  font-weight: 800;
+}
+
+.alerts {
+  display: grid;
+  gap: 10px;
+}
+
+.alert {
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(241, 196, 83, 0.2);
+  border: 1px solid rgba(241, 196, 83, 0.5);
+}
+
+.report-grid p {
+  display: grid;
+  gap: 6px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.warning {
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(183, 53, 53, 0.08);
+  color: var(--danger);
+  line-height: 1.45;
+}
+
+.small {
+  font-size: 0.85rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.bottom-nav {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--panel) 94%, transparent);
+  border-top: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+}
+
+.bottom-nav button {
+  min-height: 52px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.bottom-nav button.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.pin-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: var(--bg);
+}
+
+.pin-gate.hidden {
+  display: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.pin-panel {
+  display: grid;
+  gap: 14px;
+  width: min(100%, 380px);
+  padding: 22px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.install-card {
+  gap: 12px;
+}
+
+.install-steps {
+  display: grid;
+  gap: 10px;
+}
+
+.install-steps p {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.install-steps span {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 470px) {
+  .app-shell {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .quick-grid,
+  .stats-grid,
+  .mini-stats,
+  .report-grid,
+  .row.two {
+    grid-template-columns: 1fr;
+  }
+
+  .item-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .topbar,
+  .bottom-nav,
+  .screen:not(#fiscal) > *,
+  #fiscal .section-heading,
+  #fiscal .quick-grid {
+    display: none !important;
+  }
+
+  .app-shell {
+    width: 100%;
+    padding: 0;
+  }
+
+  #fiscal,
+  #printableReport {
+    display: block;
+    box-shadow: none;
+    border: 0;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div id="pinGate" class="pin-gate hidden" aria-live="polite">
+    <form id="pinForm" class="pin-panel">
+      <p class="eyebrow">Accès protégé</p>
+      <h1>Mon Suivi Véhicule</h1>
+      <label for="pinInput">Code PIN</label>
+      <input id="pinInput" inputmode="numeric" minlength="4" maxlength="8" autocomplete="current-password" placeholder="Votre code">
+      <button class="primary" type="submit">Déverrouiller</button>
+      <p id="pinMessage" class="small muted"></p>
+    </form>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Assistant personnel</p>
+        <h1>Mon Suivi Véhicule</h1>
+      </div>
+      <button id="themeToggle" class="icon-button" type="button" aria-label="Changer de thème" title="Changer de thème">◐</button>
+    </header>
+
+    <main>
+      <section id="dashboard" class="screen active" aria-labelledby="dashboardTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Aujourd'hui</p>
+            <h2 id="dashboardTitle">Tableau de bord</h2>
+          </div>
+          <button class="ghost" data-nav="fiscal" type="button">Rapport</button>
+        </div>
+
+        <div class="hero-total">
+          <span>Kilomètres professionnels cette année</span>
+          <strong id="yearKm">0 km</strong>
+        </div>
+
+        <div class="quick-grid">
+          <button class="primary" data-nav="trips" data-focus="tripClient" type="button">+ Trajet</button>
+          <button class="secondary" data-nav="fuel" data-focus="fuelStation" type="button">+ Plein</button>
+          <button class="secondary" data-nav="maintenance" data-focus="maintenanceType" type="button">+ Entretien</button>
+        </div>
+
+        <div class="stats-grid">
+          <article><span>Kilomètres du jour</span><strong id="todayKm">0</strong></article>
+          <article><span>Kilomètres du mois</span><strong id="monthKm">0</strong></article>
+          <article><span>Kilomètres de l'année</span><strong id="dashboardYearKm">0</strong></article>
+          <article><span>Trajets réalisés</span><strong id="tripCount">0</strong></article>
+          <article><span>Carburant du mois</span><strong id="monthFuel">0 €</strong></article>
+          <article><span>Frais estimés</span><strong id="estimatedFees">0 €</strong></article>
+        </div>
+
+        <article class="notice">
+          <span>Prochain entretien</span>
+          <strong id="nextMaintenance">Aucune échéance</strong>
+        </article>
+      </section>
+
+      <section id="trips" class="screen" aria-labelledby="tripsTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Trajets professionnels</p>
+            <h2 id="tripsTitle">Ajouter un trajet</h2>
+          </div>
+          <button class="ghost" id="resetTrip" type="button">Nouveau</button>
+        </div>
+
+        <form id="tripForm" class="form-card">
+          <input type="hidden" id="tripId">
+          <div class="row two">
+            <label>Date <input id="tripDate" type="date" required></label>
+            <label>Heure <input id="tripTime" type="time"></label>
+          </div>
+          <label>Bénéficiaire / client <input id="tripClient" list="beneficiariesList" placeholder="Nom du bénéficiaire"></label>
+          <datalist id="beneficiariesList"></datalist>
+          <label>Adresse départ <input id="tripStart" placeholder="Départ"></label>
+          <label>Adresse arrivée <input id="tripEnd" placeholder="Arrivée"></label>
+          <label>Type de trajet
+            <select id="tripType">
+              <option>Domicile → bénéficiaire</option>
+              <option>Bénéficiaire → bénéficiaire</option>
+              <option>Bénéficiaire → domicile</option>
+              <option>Autre trajet professionnel</option>
+            </select>
+          </label>
+          <label>Kilomètres parcourus <input id="tripKm" type="number" min="0" step="0.1" required placeholder="0"></label>
+          <label>Commentaire <textarea id="tripComment" rows="2" placeholder="Note facultative"></textarea></label>
+          <label class="checkline"><input id="tripValidated" type="checkbox" checked> Trajet validé</label>
+          <button class="primary full" type="submit">Enregistrer le trajet</button>
+        </form>
+
+        <div class="list-heading">
+          <h3>Historique</h3>
+          <span id="tripSummary" class="pill">0 trajet</span>
+        </div>
+        <div id="tripList" class="item-list"></div>
+      </section>
+
+      <section id="fuel" class="screen" aria-labelledby="fuelTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Carburant</p>
+            <h2 id="fuelTitle">Ajouter un plein</h2>
+          </div>
+          <button class="ghost" id="resetFuel" type="button">Nouveau</button>
+        </div>
+
+        <form id="fuelForm" class="form-card">
+          <input type="hidden" id="fuelId">
+          <label>Date <input id="fuelDate" type="date" required></label>
+          <label>Station service <input id="fuelStation" placeholder="Station"></label>
+          <label>Type carburant
+            <select id="fuelType">
+              <option>Gazole</option>
+              <option>SP95</option>
+              <option>SP98</option>
+              <option>E10</option>
+              <option>E85</option>
+              <option>GPL</option>
+              <option>Électrique</option>
+            </select>
+          </label>
+          <label>Kilométrage compteur <input id="fuelOdometer" type="number" min="0" step="1" placeholder="0"></label>
+          <div class="row two">
+            <label>Litres <input id="fuelLiters" type="number" min="0" step="0.01" placeholder="0"></label>
+            <label>Prix / litre <input id="fuelPrice" type="number" min="0" step="0.001" placeholder="0"></label>
+          </div>
+          <label>Montant total <input id="fuelTotal" type="number" min="0" step="0.01" placeholder="Calculé automatiquement"></label>
+          <label>Photo ticket carburant <input id="fuelPhoto" type="file" accept="image/*"></label>
+          <label>Commentaire <textarea id="fuelComment" rows="2"></textarea></label>
+          <button class="primary full" type="submit">Enregistrer le plein</button>
+        </form>
+
+        <div class="mini-stats">
+          <article><span>Conso moyenne</span><strong id="avgConsumption">0 L/100</strong></article>
+          <article><span>Coût / km</span><strong id="costPerKm">0 €</strong></article>
+          <article><span>Année</span><strong id="yearFuel">0 €</strong></article>
+        </div>
+        <div id="fuelList" class="item-list"></div>
+      </section>
+
+      <section id="maintenance" class="screen" aria-labelledby="maintenanceTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Entretien véhicule</p>
+            <h2 id="maintenanceTitle">Ajouter un entretien</h2>
+          </div>
+          <button class="ghost" id="resetMaintenance" type="button">Nouveau</button>
+        </div>
+
+        <form id="maintenanceForm" class="form-card">
+          <input type="hidden" id="maintenanceId">
+          <label>Date <input id="maintenanceDate" type="date" required></label>
+          <label>Kilométrage <input id="maintenanceKm" type="number" min="0" step="1" placeholder="0"></label>
+          <label>Type entretien
+            <select id="maintenanceType">
+              <option>Vidange</option>
+              <option>Filtres</option>
+              <option>Pneus</option>
+              <option>Freins</option>
+              <option>Batterie</option>
+              <option>Amortisseurs</option>
+              <option>Contrôle technique</option>
+              <option>Assurance</option>
+              <option>Distribution</option>
+              <option>Autre</option>
+            </select>
+          </label>
+          <label>Description <textarea id="maintenanceDescription" rows="2"></textarea></label>
+          <label>Garage / prestataire <input id="maintenanceGarage" placeholder="Nom du garage"></label>
+          <label>Coût <input id="maintenanceCost" type="number" min="0" step="0.01" placeholder="0"></label>
+          <label>Prochaine échéance <input id="maintenanceNext" type="date"></label>
+          <label>Photo facture <input id="maintenancePhoto" type="file" accept="image/*"></label>
+          <button class="primary full" type="submit">Enregistrer l'entretien</button>
+        </form>
+
+        <div id="maintenanceAlerts" class="alerts"></div>
+        <div id="maintenanceList" class="item-list"></div>
+      </section>
+
+      <section id="vehicle" class="screen" aria-labelledby="vehicleTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Fiche véhicule</p>
+            <h2 id="vehicleTitle">Mon véhicule</h2>
+          </div>
+        </div>
+
+        <form id="vehicleForm" class="form-card">
+          <label>Marque <input id="vehicleBrand" placeholder="Ex. Renault"></label>
+          <label>Modèle <input id="vehicleModel" placeholder="Ex. Clio"></label>
+          <label>Immatriculation <input id="vehiclePlate" placeholder="AA-123-AA"></label>
+          <label>Puissance fiscale <input id="vehiclePower" type="number" min="1" step="1" placeholder="5"></label>
+          <label>Carburant <input id="vehicleFuel" placeholder="Gazole, SP95..."></label>
+          <label>Kilométrage début année <input id="vehicleStartKm" type="number" min="0" step="1"></label>
+          <label>Kilométrage fin année <input id="vehicleEndKm" type="number" min="0" step="1"></label>
+          <button class="primary full" type="submit">Enregistrer la fiche</button>
+        </form>
+
+        <div class="settings-card">
+          <h3>Réglages</h3>
+          <label class="checkline"><input id="darkModeSetting" type="checkbox"> Mode sombre</label>
+          <label>Code PIN <input id="pinSetup" inputmode="numeric" minlength="4" maxlength="8" placeholder="Créer ou modifier le PIN"></label>
+          <button class="secondary full" id="savePin" type="button">Activer le code PIN</button>
+          <button class="danger full" id="removePin" type="button">Désactiver le code PIN</button>
+          <p class="small muted">Les données sont sauvegardées automatiquement sur cet appareil.</p>
+        </div>
+
+        <div class="settings-card install-card">
+          <h3>Installer sur téléphone</h3>
+          <button class="primary full hidden" id="installApp" type="button">Installer l'application</button>
+          <div class="install-steps">
+            <p><strong>Samsung / Android</strong><span>Ouvrez le menu du navigateur, puis choisissez “Installer l'application” ou “Ajouter à l'écran d'accueil”.</span></p>
+            <p><strong>iPhone / Apple</strong><span>Dans Safari, touchez le bouton de partage, puis “Sur l'écran d'accueil”.</span></p>
+          </div>
+          <p id="offlineStatus" class="small muted">Préparation du mode hors ligne...</p>
+        </div>
+      </section>
+
+      <section id="fiscal" class="screen" aria-labelledby="fiscalTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Récapitulatif annuel</p>
+            <h2 id="fiscalTitle">Rapport fiscal</h2>
+          </div>
+          <select id="reportYear" aria-label="Année du rapport"></select>
+        </div>
+
+        <div class="report-card" id="printableReport">
+          <h3>Rapport annuel</h3>
+          <div class="report-grid">
+            <p><span>Total kilomètres professionnels</span><strong id="reportKm">0 km</strong></p>
+            <p><span>Estimation frais kilométriques</span><strong id="reportFees">0 €</strong></p>
+            <p><span>Total carburant</span><strong id="reportFuel">0 €</strong></p>
+            <p><span>Total entretien</span><strong id="reportMaintenance">0 €</strong></p>
+            <p><span>Nombre total trajets</span><strong id="reportTrips">0</strong></p>
+          </div>
+          <p class="warning">Cette application aide à préparer le calcul des frais kilométriques. Les règles fiscales et barèmes doivent être vérifiés chaque année sur le site officiel des impôts.</p>
+        </div>
+
+        <div class="quick-grid">
+          <button class="primary" id="printReport" type="button">Export PDF</button>
+          <button class="secondary" id="exportCsv" type="button">Export CSV</button>
+          <button class="secondary" id="copyReport" type="button">Copier</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navigation principale">
+      <button class="active" data-nav="dashboard" type="button">Accueil</button>
+      <button data-nav="trips" type="button">Trajets</button>
+      <button data-nav="fuel" type="button">Pleins</button>
+      <button data-nav="maintenance" type="button">Entretien</button>
+      <button data-nav="vehicle" type="button">Véhicule</button>
+    </nav>
+  </div>
+  <script>
+const STORAGE_KEY = "mon-suivi-vehicule-v1";
+const today = new Date().toISOString().slice(0, 10);
+
+const initialState = {
+  trips: [],
+  fuel: [],
+  maintenance: [],
+  vehicle: {},
+  beneficiaries: [],
+  settings: {
+    darkMode: false,
+    pinHash: ""
+  }
+};
+
+let state = loadState();
+let deferredInstallPrompt = null;
+
+const $ = (id) => document.getElementById(id);
+const money = (value) => `${Number(value || 0).toLocaleString("fr-FR", { maximumFractionDigits: 2 })} €`;
+const km = (value) => `${Number(value || 0).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} km`;
+const numberValue = (id) => Number($(id).value || 0);
+const uid = () => `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+
+document.addEventListener("DOMContentLoaded", () => {
+  setDefaults();
+  bindNavigation();
+  bindForms();
+  bindSettings();
+  bindInstall();
+  applyTheme();
+  populateVehicle();
+  populateYears();
+  render();
+  lockIfNeeded();
+});
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    const merged = Object.assign({}, initialState, saved || {});
+    merged.settings = Object.assign({}, initialState.settings, saved && saved.settings ? saved.settings : {});
+    return merged;
+  } catch {
+    return JSON.parse(JSON.stringify(initialState));
+  }
+}
+
+function bindInstall() {
+  const installButton = $("installApp");
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    if (installButton) installButton.classList.remove("hidden");
+  });
+  if (installButton) installButton.addEventListener("click", async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    installButton.classList.add("hidden");
+  });
+  window.addEventListener("appinstalled", () => {
+    if (installButton) installButton.classList.add("hidden");
+  });
+}
+
+function applyTheme() {
+  document.body.classList.toggle("dark", Boolean(state.settings.darkMode));
+  $("darkModeSetting").checked = Boolean(state.settings.darkMode);
+}
+
+function saveTrip(event) {
+  event.preventDefault();
+  const record = {
+    id: $("tripId").value || uid(),
+    date: $("tripDate").value,
+    time: $("tripTime").value,
+    client: $("tripClient").value.trim(),
+    start: $("tripStart").value.trim(),
+    end: $("tripEnd").value.trim(),
+    type: $("tripType").value,
+    km: numberValue("tripKm"),
+    comment: $("tripComment").value.trim(),
+    validated: $("tripValidated").checked
+  };
+  upsert("trips", record);
+  if (record.client && !state.beneficiaries.includes(record.client)) state.beneficiaries.push(record.client);
+  saveState();
+  resetTripForm();
+  render();
+}
+
+function saveFuel(event) {
+  event.preventDefault();
+  const record = {
+    id: $("fuelId").value || uid(),
+    date: $("fuelDate").value,
+    station: $("fuelStation").value.trim(),
+    type: $("fuelType").value,
+    odometer: numberValue("fuelOdometer"),
+    liters: numberValue("fuelLiters"),
+    price: numberValue("fuelPrice"),
+    total: numberValue("fuelTotal"),
+    comment: $("fuelComment").value.trim(),
+    photoName: $("fuelPhoto").files && $("fuelPhoto").files[0] ? $("fuelPhoto").files[0].name : ""
+  };
+  upsert("fuel", record);
+  saveState();
+  resetFuelForm();
+  render();
+}
+
+function saveMaintenance(event) {
+  event.preventDefault();
+  const record = {
+    id: $("maintenanceId").value || uid(),
+    date: $("maintenanceDate").value,
+    km: numberValue("maintenanceKm"),
+    type: $("maintenanceType").value,
+    description: $("maintenanceDescription").value.trim(),
+    garage: $("maintenanceGarage").value.trim(),
+    cost: numberValue("maintenanceCost"),
+    nextDate: $("maintenanceNext").value,
+    photoName: $("maintenancePhoto").files && $("maintenancePhoto").files[0] ? $("maintenancePhoto").files[0].name : ""
+  };
+  upsert("maintenance", record);
+  saveState();
+  resetMaintenanceForm();
+  render();
+}
+
+function saveVehicle(event) {
+  event.preventDefault();
+  state.vehicle = {
+    brand: $("vehicleBrand").value.trim(),
+    model: $("vehicleModel").value.trim(),
+    plate: $("vehiclePlate").value.trim(),
+    power: numberValue("vehiclePower"),
+    fuel: $("vehicleFuel").value.trim(),
+    startKm: numberValue("vehicleStartKm"),
+    endKm: numberValue("vehicleEndKm")
+  };
+  saveState();
+  render();
+  alert("Fiche véhicule enregistrée.");
+}
+
+function upsert(collection, record) {
+  const index = state[collection].findIndex((item) => item.id === record.id);
+  if (index >= 0) state[collection][index] = record;
+  else state[collection].push(record);
+}
+
+function updateFuelTotal() {
+  const total = numberValue("fuelLiters") * numberValue("fuelPrice");
+  if (total > 0) $("fuelTotal").value = total.toFixed(2);
+}
+
+function resetTripForm() {
+  $("tripForm").reset();
+  $("tripId").value = "";
+  $("tripDate").value = today;
+  $("tripTime").value = new Date().toTimeString().slice(0, 5);
+  $("tripValidated").checked = true;
+}
+
+function resetFuelForm() {
+  $("fuelForm").reset();
+  $("fuelId").value = "";
+  $("fuelDate").value = today;
+}
+
+function resetMaintenanceForm() {
+  $("maintenanceForm").reset();
+  $("maintenanceId").value = "";
+  $("maintenanceDate").value = today;
+}
+
+function populateVehicle() {
+  const vehicle = state.vehicle || {};
+  $("vehicleBrand").value = vehicle.brand || "";
+  $("vehicleModel").value = vehicle.model || "";
+  $("vehiclePlate").value = vehicle.plate || "";
+  $("vehiclePower").value = vehicle.power || "";
+  $("vehicleFuel").value = vehicle.fuel || "";
+  $("vehicleStartKm").value = vehicle.startKm || "";
+  $("vehicleEndKm").value = vehicle.endKm || "";
+}
+
+function populateYears() {
+  const years = new Set([new Date().getFullYear()]);
+  [...state.trips, ...state.fuel, ...state.maintenance].forEach((item) => {
+    if (item.date) years.add(new Date(item.date).getFullYear());
+  });
+  const currentValue = $("reportYear").value || String(new Date().getFullYear());
+  $("reportYear").innerHTML = [...years].sort((a, b) => b - a).map((year) => `<option>${year}</option>`).join("");
+  $("reportYear").value = [...years].includes(Number(currentValue)) ? currentValue : String(new Date().getFullYear());
+}
+
+function render() {
+  renderBeneficiaries();
+  renderDashboard();
+  renderTrips();
+  renderFuel();
+  renderMaintenance();
+  renderReport();
+}
+
+function renderBeneficiaries() {
+  $("beneficiariesList").innerHTML = state.beneficiaries
+    .sort((a, b) => a.localeCompare(b, "fr"))
+    .map((name) => `<option value="${escapeHtml(name)}"></option>`)
+    .join("");
+}
+
+function renderDashboard() {
+  const now = new Date();
+  const dayKey = now.toISOString().slice(0, 10);
+  const monthKey = dayKey.slice(0, 7);
+  const yearKey = String(now.getFullYear());
+  const validTrips = state.trips.filter((trip) => trip.validated);
+  const todayKm = sum(validTrips.filter((trip) => trip.date === dayKey), "km");
+  const monthKm = sum(validTrips.filter((trip) => trip.date && trip.date.startsWith(monthKey)), "km");
+  const yearKm = sum(validTrips.filter((trip) => trip.date && trip.date.startsWith(yearKey)), "km");
+  const monthFuel = sum(state.fuel.filter((item) => item.date && item.date.startsWith(monthKey)), "total");
+
+  $("todayKm").textContent = km(todayKm);
+  $("monthKm").textContent = km(monthKm);
+  $("dashboardYearKm").textContent = km(yearKm);
+  $("yearKm").textContent = km(yearKm);
+  $("tripCount").textContent = validTrips.length;
+  $("monthFuel").textContent = money(monthFuel);
+  $("estimatedFees").textContent = money(estimateMileageFees(yearKm));
+  $("nextMaintenance").textContent = nextMaintenanceLabel();
+}
+
+function renderTrips() {
+  const sorted = [...state.trips].sort((a, b) => `${b.date} ${b.time}`.localeCompare(`${a.date} ${a.time}`));
+  $("tripSummary").textContent = `${sorted.length} trajet${sorted.length > 1 ? "s" : ""}`;
+  $("tripList").innerHTML = sorted.map((trip) => `
+    <article class="item">
+      <div class="item-title">
+        <strong>${escapeHtml(trip.client || "Trajet professionnel")}</strong>
+        <span class="pill">${km(trip.km)}</span>
+      </div>
+      <p class="item-meta">${formatDate(trip.date)} ${trip.time || ""}<br>${escapeHtml(trip.type)}<br>${escapeHtml(trip.start || "Départ non renseigné")} → ${escapeHtml(trip.end || "Arrivée non renseignée")}</p>
+      ${trip.comment ? `<p class="item-meta">${escapeHtml(trip.comment)}</p>` : ""}
+      <div class="item-actions">
+        <button class="ghost" type="button" onclick="editTrip('${trip.id}')">Modifier</button>
+        <button class="secondary" type="button" onclick="duplicateTrip('${trip.id}')">Dupliquer</button>
+        <button class="danger" type="button" onclick="deleteItem('trips','${trip.id}')">Supprimer</button>
+      </div>
+    </article>
+  `).join("") || emptyState("Aucun trajet enregistré.");
+}
+
+function renderFuel() {
+  const sorted = [...state.fuel].sort((a, b) => b.date.localeCompare(a.date));
+  const year = new Date().getFullYear();
+  const yearFuel = sum(sorted.filter((item) => item.date && item.date.startsWith(String(year))), "total");
+  const totalKm = sum(state.trips.filter((trip) => trip.validated && trip.date && trip.date.startsWith(String(year))), "km");
+  const totalLiters = sum(sorted.filter((item) => item.date && item.date.startsWith(String(year))), "liters");
+  const kmSpan = odometerSpan(sorted);
+
+  $("avgConsumption").textContent = kmSpan > 0 ? `${((totalLiters / kmSpan) * 100).toFixed(1)} L/100` : "0 L/100";
+  $("costPerKm").textContent = totalKm > 0 ? money(yearFuel / totalKm) : "0 €";
+  $("yearFuel").textContent = money(yearFuel);
+  $("fuelList").innerHTML = sorted.map((item) => `
+    <article class="item">
+      <div class="item-title">
+        <strong>${escapeHtml(item.station || "Plein carburant")}</strong>
+        <span class="pill">${money(item.total)}</span>
+      </div>
+      <p class="item-meta">${formatDate(item.date)} · ${escapeHtml(item.type)}<br>${item.liters || 0} L à ${money(item.price)} / L<br>Compteur : ${Number(item.odometer || 0).toLocaleString("fr-FR")} km</p>
+      ${item.photoName ? `<p class="item-meta">Ticket : ${escapeHtml(item.photoName)}</p>` : ""}
+      <div class="item-actions">
+        <button class="ghost" type="button" onclick="editFuel('${item.id}')">Modifier</button>
+        <button class="danger" type="button" onclick="deleteItem('fuel','${item.id}')">Supprimer</button>
+      </div>
+    </article>
+  `).join("") || emptyState("Aucun plein enregistré.");
+}
+
+function renderMaintenance() {
+  const sorted = [...state.maintenance].sort((a, b) => b.date.localeCompare(a.date));
+  const alerts = sorted.filter(isUpcomingMaintenance);
+  $("maintenanceAlerts").innerHTML = alerts.map((item) => `
+    <div class="alert"><strong>${escapeHtml(item.type)}</strong> à prévoir le ${formatDate(item.nextDate)}</div>
+  `).join("");
+  $("maintenanceList").innerHTML = sorted.map((item) => `
+    <article class="item">
+      <div class="item-title">
+        <strong>${escapeHtml(item.type)}</strong>
+        <span class="pill">${money(item.cost)}</span>
+      </div>
+      <p class="item-meta">${formatDate(item.date)} · ${Number(item.km || 0).toLocaleString("fr-FR")} km<br>${escapeHtml(item.garage || "Prestataire non renseigné")}</p>
+      ${item.nextDate ? `<p class="item-meta">Prochaine échéance : ${formatDate(item.nextDate)}</p>` : ""}
+      ${item.description ? `<p class="item-meta">${escapeHtml(item.description)}</p>` : ""}
+      <div class="item-actions">
+        <button class="ghost" type="button" onclick="editMaintenance('${item.id}')">Modifier</button>
+        <button class="danger" type="button" onclick="deleteItem('maintenance','${item.id}')">Supprimer</button>
+      </div>
+    </article>
+  `).join("") || emptyState("Aucun entretien enregistré.");
+}
+
+function renderReport() {
+  const year = $("reportYear").value || String(new Date().getFullYear());
+  const trips = state.trips.filter((trip) => trip.validated && trip.date && trip.date.startsWith(year));
+  const fuel = state.fuel.filter((item) => item.date && item.date.startsWith(year));
+  const maintenance = state.maintenance.filter((item) => item.date && item.date.startsWith(year));
+  const totalKm = sum(trips, "km");
+
+  $("reportKm").textContent = km(totalKm);
+  $("reportFees").textContent = money(estimateMileageFees(totalKm));
+  $("reportFuel").textContent = money(sum(fuel, "total"));
+  $("reportMaintenance").textContent = money(sum(maintenance, "cost"));
+  $("reportTrips").textContent = trips.length;
+}
+
+function editTrip(id) {
+  const item = state.trips.find((trip) => trip.id === id);
+  if (!item) return;
+  $("tripId").value = item.id;
+  $("tripDate").value = item.date || today;
+  $("tripTime").value = item.time || "";
+  $("tripClient").value = item.client || "";
+  $("tripStart").value = item.start || "";
+  $("tripEnd").value = item.end || "";
+  $("tripType").value = item.type || "Autre trajet professionnel";
+  $("tripKm").value = item.km || "";
+  $("tripComment").value = item.comment || "";
+  $("tripValidated").checked = Boolean(item.validated);
+  showScreen("trips");
+}
+
+function duplicateTrip(id) {
+  const item = state.trips.find((trip) => trip.id === id);
+  if (!item) return;
+  const copy = { ...item, id: uid(), date: today, time: new Date().toTimeString().slice(0, 5) };
+  state.trips.push(copy);
+  saveState();
+  render();
+}
+
+function editFuel(id) {
+  const item = state.fuel.find((fuel) => fuel.id === id);
+  if (!item) return;
+  $("fuelId").value = item.id;
+  $("fuelDate").value = item.date || today;
+  $("fuelStation").value = item.station || "";
+  $("fuelType").value = item.type || "Gazole";
+  $("fuelOdometer").value = item.odometer || "";
+  $("fuelLiters").value = item.liters || "";
+  $("fuelPrice").value = item.price || "";
+  $("fuelTotal").value = item.total || "";
+  $("fuelComment").value = item.comment || "";
+  showScreen("fuel");
+}
+
+function editMaintenance(id) {
+  const item = state.maintenance.find((maintenance) => maintenance.id === id);
+  if (!item) return;
+  $("maintenanceId").value = item.id;
+  $("maintenanceDate").value = item.date || today;
+  $("maintenanceKm").value = item.km || "";
+  $("maintenanceType").value = item.type || "Vidange";
+  $("maintenanceDescription").value = item.description || "";
+  $("maintenanceGarage").value = item.garage || "";
+  $("maintenanceCost").value = item.cost || "";
+  $("maintenanceNext").value = item.nextDate || "";
+  showScreen("maintenance");
+}
+
+function deleteItem(collection, id) {
+  if (!confirm("Supprimer cet élément ?")) return;
+  state[collection] = state[collection].filter((item) => item.id !== id);
+  saveState();
+  render();
+}
+
+function exportCsv() {
+  const year = $("reportYear").value || String(new Date().getFullYear());
+  const lines = [
+    ["Table", "Date", "Libellé", "Kilomètres", "Montant", "Commentaire"],
+    ...state.trips
+      .filter((trip) => trip.date && trip.date.startsWith(year))
+      .map((trip) => ["Trajets", trip.date, trip.client || trip.type, trip.km, "", trip.comment || ""]),
+    ...state.fuel
+      .filter((item) => item.date && item.date.startsWith(year))
+      .map((item) => ["Carburant", item.date, item.station || item.type, "", item.total, item.comment || ""]),
+    ...state.maintenance
+      .filter((item) => item.date && item.date.startsWith(year))
+      .map((item) => ["Entretien", item.date, item.type, item.km || "", item.cost, item.description || ""])
+  ];
+  download(`rapport-vehicule-${year}.csv`, lines.map(toCsvLine).join("\n"));
+}
+
+function copyReport() {
+  const year = $("reportYear").value || String(new Date().getFullYear());
+  const report = [
+    `Rapport annuel ${year}`,
+    `Kilomètres professionnels : ${$("reportKm").textContent}`,
+    `Frais kilométriques estimés : ${$("reportFees").textContent}`,
+    `Carburant : ${$("reportFuel").textContent}`,
+    `Entretien : ${$("reportMaintenance").textContent}`,
+    `Nombre de trajets : ${$("reportTrips").textContent}`
+  ].join("\n");
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(report);
+  alert("Rapport copié.");
+}
+
+function download(filename, content) {
+  const blob = new Blob([content], { type: "text/csv;charset=utf-8" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = filename;
+  link.click();
+  URL.revokeObjectURL(link.href);
+}
+
+function estimateMileageFees(totalKm) {
+  const fiscalPower = Number(state.vehicle && state.vehicle.power ? state.vehicle.power : 5);
+  const rate = fiscalPower <= 3 ? 0.529 : fiscalPower <= 5 ? 0.636 : 0.697;
+  return totalKm * rate;
+}
+
+function nextMaintenanceLabel() {
+  const upcoming = state.maintenance
+    .filter((item) => item.nextDate)
+    .sort((a, b) => a.nextDate.localeCompare(b.nextDate))[0];
+  return upcoming ? `${upcoming.type} le ${formatDate(upcoming.nextDate)}` : "Aucune échéance";
+}
+
+function isUpcomingMaintenance(item) {
+  if (!item.nextDate) return false;
+  const days = (new Date(item.nextDate) - new Date(today)) / 86400000;
+  return days <= 45;
+}
+
+function odometerSpan(items) {
+  const values = items.map((item) => Number(item.odometer || 0)).filter(Boolean).sort((a, b) => a - b);
+  if (values.length < 2) return 0;
+  return values[values.length - 1] - values[0];
+}
+
+function sum(items, key) {
+  return items.reduce((total, item) => total + Number(item[key] || 0), 0);
+}
+
+function formatDate(value) {
+  if (!value) return "";
+  return new Date(`${value}T00:00:00`).toLocaleDateString("fr-FR");
+}
+
+function toCsvLine(values) {
+  return values.map((value) => `"${String(value == null ? "" : value).split('"').join('""')}"`).join(";");
+}
+
+function emptyState(text) {
+  return `<article class="item"><p class="item-meta">${text}</p></article>`;
+}
+
+function escapeHtml(value) {
+  return String(value == null ? "" : value)
+    .split("&").join("&amp;")
+    .split("<").join("&lt;")
+    .split(">").join("&gt;")
+    .split('"').join("&quot;")
+    .split("'").join("&#039;");
+}
+
+  </script>
+</body>
+</html>
